@@ -553,8 +553,12 @@ def build():
 <ul><li>Carrier Factory Authorized Dealer</li><li>NATE-certified technicians</li><li>Better Business Bureau accredited since April 2020 with an A+ rating</li><li>Licensed Georgia conditioned air contractor — {LICENSE}</li></ul>
 <div class="owner-mini" id="trey-hale"><img src="{asset('assets/img/trey-hale-sm.jpg')}" alt="Trey Hale, owner of Hale's Heating &amp; Cooling" width="190" height="190" loading="lazy">
 <div><h3>Meet the owner, Trey Hale</h3>
-<p>Trey Hale grew up in Oconee County and graduated from North Oconee High School in 2010, where he played football for the Titans. He studied HVAC at Athens Technical College and learned the trade at a small local HVAC company before earning his license in 2018 and starting Hale's Heating &amp; Cooling soon after.</p>
-<p>Outside of work, Trey is a husband to his wife, Emily, and dad to their son, Weston.</p></div></div>
+<p>Trey Hale was born in Lawrenceville, Georgia, and spent part of his childhood in Snellville before moving with his family to Oconee County in 2007. He attended North Oconee High School, where he played football for the North Oconee Titans, graduating in 2010.</p>
+<p>After high school, Trey attended Athens Technical College to pursue his HVAC trade education. He began his career working for a small HVAC company, gaining hands-on experience and building the foundation for what would eventually become his own business.</p>
+<p>In 2018, Trey earned his HVAC license, and shortly after, Hale's Heating &amp; Cooling was born. What started as a dream has grown into a rapidly growing, locally owned company right here in Watkinsville, proudly serving Athens, Oconee County and the surrounding communities.</p>
+<p>Outside of work, Trey is a husband to his wife, Emily, and in 2026 they welcomed their first child, Weston. His family is a big part of the life he works so hard to build.</p>
+<p>We're proud of how far Hale's has come and excited about what the future holds. Thank you to our customers and community for supporting a locally owned business and allowing us to serve your homes and families.</p>
+<p class="owner-tag">Locally owned. Locally operated. Built on hard work.</p></div></div>
 </div>{sidebar()}</div></section>{reviews_block(3)}{cta_band()}'''
     page("/about/", "About Us | Locally Owned HVAC Company in Watkinsville, GA | Hale's",
          "Hale's Heating & Cooling is a locally owned HVAC company in Watkinsville, GA, owned by Trey Hale. Carrier Factory Authorized Dealer, NATE-certified techs, BBB A+ rated.",
