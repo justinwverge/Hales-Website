@@ -227,6 +227,11 @@ a.card:hover h3{color:var(--red)}
 .owner-teaser h3{margin:0 0 6px}
 .owner-teaser p{color:var(--muted);font-size:16px;margin:0 0 12px}
 
+.owner-mini{display:flex;gap:20px;align-items:flex-start;border-top:1px solid var(--line);padding-top:24px;margin-top:2em}
+.owner-mini img{width:120px;height:120px;object-fit:cover;flex:none;border-radius:var(--r)}
+.owner-mini h3{margin:0 0 6px;font-size:20px}
+.owner-mini p{font-size:16px;color:var(--muted);margin:0 0 .7em}
+
 /* Contact */
 .info{list-style:none;padding:0;margin:0;display:grid;gap:18px}
 .info li{display:flex;gap:14px}
@@ -294,7 +299,7 @@ form.qf{display:grid;gap:14px}
   .g2,.g3,.g4,.steps,.trust ul{grid-template-columns:minmax(0,1fr)}
   .qf .row{grid-template-columns:minmax(0,1fr)}
   .cols2{columns:1}
-  .owner-teaser{flex-direction:column;align-items:flex-start}
+  .owner-teaser,.owner-mini{flex-direction:column;align-items:flex-start}
   .footer .wrap{grid-template-columns:minmax(0,1fr)}
   .hero .btns .btn,.phero .btns .btn,.cta .btn,.promo .btn{width:100%}
   .mbar{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--red)}
