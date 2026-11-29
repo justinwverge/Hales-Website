@@ -152,7 +152,7 @@ def schema_business():
      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "07:00", "closes": "19:00"}],
      "areaServed": [{"@type": "City", "name": f"{c['name']}, GA"} for c in CITIES],
      "sameAs": [FB, IG],
-     "founder": {"@type": "Person", "@id": SITE + "/about/trey-hale/#trey", "name": "Trey Hale"},
+     "founder": {"@type": "Person", "@id": SITE + "/about/#trey-hale", "name": "Trey Hale"},
      "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": BOOK, "actionPlatform": ["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]}, "name": "Schedule HVAC service"},
      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "HVAC Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["nav"], "url": f"{SITE}/{s['slug']}/"}} for s in SERVICES]},
     }
@@ -250,7 +250,7 @@ def footer():
 <div><h4>Services</h4><ul>{svc}<li><a href="{u('/financing/')}">Financing</a></li></ul></div>
 <div><h4>Service Areas</h4><ul>{areas}</ul></div>
 <div><h4>Company</h4><ul>
-<li><a href="{u('/about/')}">About Hale's</a></li><li><a href="{u('/about/trey-hale/')}">Meet the Owner</a></li><li><a href="{u('/reviews/')}">Reviews</a></li><li><a href="{u('/contact/')}">Contact</a></li>
+<li><a href="{u('/about/')}">About Hale's</a></li><li><a href="{u('/about/#trey-hale')}">Meet the Owner</a></li><li><a href="{u('/reviews/')}">Reviews</a></li><li><a href="{u('/contact/')}">Contact</a></li>
 <li><a href="{BOOK}" target="_blank" rel="noopener">Schedule Online</a></li>
 <li><a href="{u('/privacy/')}">Privacy Policy</a></li><li><a href="{u('/accessibility-statement/')}">Accessibility</a></li></ul>
 <img src="{asset('assets/img/carrier-logo-white.png')}" alt="Carrier Factory Authorized Dealer" width="120" height="48" loading="lazy" style="margin-top:18px">
@@ -326,6 +326,10 @@ def page(path, title, desc, body, ld=(), prio="0.7"):
 
 
 SWOOSH = '<div class="swoosh" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M180 30C560 6 980 4 1440 22V28C980 16 560 22 210 36z" fill="#E3141C"/><path d="M0 52C420 26 920 26 1380 44C920 40 420 44 0 64z" fill="#00007D"/></svg></div>'
+PERSON = {"@context":"https://schema.org","@type":"Person","@id":SITE+"/about/#trey-hale","name":"Trey Hale","jobTitle":"Owner",
+          "worksFor":{"@id":SITE+"/#business"},"image":SITE+"/assets/img/trey-hale.jpg","url":SITE+"/about/#trey-hale",
+          "alumniOf":[{"@type":"EducationalOrganization","name":"Athens Technical College"},{"@type":"HighSchool","name":"North Oconee High School"}],
+          "knowsAbout":["HVAC","Heating","Air conditioning"]}
 # ---------------------------------------------------------------- pages
 def home_body():
     opts = [("AC or Heating Repair","/repair/"),("Maintenance / Tune-Up","/maintenance/"),("New System Estimate","/installation/"),("Indoor Air Quality","/indoor-air-quality/"),("Commercial Service","/commercial-hvac/")]
@@ -538,25 +542,7 @@ def build():
     # About
     def about():
         return page_hero("About Hale's Heating &amp; Cooling", "A locally owned and operated HVAC company in Watkinsville, GA, built on honest work and clear communication.", [("Home","/"),("About","/about/")]) + trust_strip() + f'''
-<section class="band"><div class="wrap layout"><div class="prose">
-<h2>Local, honest and here for the long haul</h2>
-<p>Hale's Heating &amp; Cooling is a locally owned and operated small business in Watkinsville, Georgia, specializing in HVAC service and installation for homes and light commercial buildings. Our goal is simple: deliver high-quality work at a fair price, and treat every customer the way we'd want our own families treated.</p>
-<p>Today we're a team of approximately 20 — service technicians, install crews and office staff — working out of our shop at 1120 Mars Hill Road. When you call, you reach our local office. When a tech shows up, it's someone who lives and works in this community.</p>
-<div class="owner-teaser"><img src="{asset('assets/img/trey-hale-sm.jpg')}" alt="Trey Hale, owner of Hale's Heating &amp; Cooling" width="160" height="160" loading="lazy">
-<div><h3>Meet the owner, Trey Hale</h3><p>Raised in Oconee County, trained at Athens Technical College and licensed in 2018, Trey built Hale's from the ground up right here in Watkinsville.</p><a class="btn btn-line" href="{u('/about/trey-hale/')}">Read Trey's story</a></div></div>
-<h2>What we stand for</h2>
-<ul><li><b>Honesty.</b> We tell you what's actually wrong and what it actually needs — nothing more.</li><li><b>Transparent communication.</b> Clear options and pricing before work starts, and updates along the way.</li><li><b>Quality work.</b> NATE-certified technicians, quality parts and installs done to manufacturer standards.</li><li><b>Customer satisfaction.</b> We're not done until you're comfortable.</li></ul>
-<h2>Credentials</h2>
-<ul><li>Carrier Factory Authorized Dealer</li><li>NATE-certified technicians</li><li>Better Business Bureau accredited since April 2020 with an A+ rating</li><li>Licensed Georgia conditioned air contractor — {LICENSE}</li></ul>
-</div>{sidebar()}</div></section>{reviews_block(3)}{cta_band()}'''
-    page("/about/", "About Us | Locally Owned HVAC Company in Watkinsville, GA | Hale's",
-         "Hale's Heating & Cooling is a locally owned HVAC company in Watkinsville, GA. Carrier Factory Authorized Dealer, NATE-certified techs, BBB A+ rated.",
-         about, [crumbs_schema([("Home","/"),("About","/about/")])], "0.6")
-
-    # Meet the owner
-    def owner():
-        return page_hero("Meet Trey Hale, Owner of Hale's Heating &amp; Cooling", "Behind every successful business is a story. Here's a little about the man behind Hale's.", [("Home","/"),("About","/about/"),("Trey Hale","/about/trey-hale/")]) + f'''
-<section class="band"><div class="wrap owner">
+<section class="band paper" id="trey-hale"><div class="wrap"><h2 style="margin-bottom:28px">Meet the Owner, Trey Hale</h2><div class="owner">
 <figure class="owner-photo"><img src="{asset('assets/img/trey-hale.jpg')}" alt="Trey Hale, owner of Hale's Heating &amp; Cooling in Watkinsville, GA" width="900" height="900">
 <figcaption><b>Trey Hale</b>Owner, Hale's Heating &amp; Cooling</figcaption>
 <dl class="facts">
@@ -576,16 +562,26 @@ def build():
 <p>Outside of work, Trey is a husband to his wife, Emily, and in 2026 they welcomed their first child, Weston. His family is a big part of the life he works so hard to build.</p>
 <p>We're proud of how far Hale's has come and excited about what the future holds. Thank you to our customers and community for supporting a locally owned business and allowing us to serve your homes and families.</p>
 <p class="tagline">Locally owned. Locally operated. Built on hard work.</p>
-<div class="btns">{book_btn()}<a class="btn btn-line" href="{u('/about/')}">About Hale's</a></div>
-</div></div></section>
-{reviews_block(3)}{cta_band()}'''
-    person = {"@context":"https://schema.org","@type":"Person","@id":SITE+"/about/trey-hale/#trey","name":"Trey Hale","jobTitle":"Owner",
-              "worksFor":{"@id":SITE+"/#business"},"image":SITE+"/assets/img/trey-hale.jpg","url":SITE+"/about/trey-hale/",
-              "alumniOf":[{"@type":"EducationalOrganization","name":"Athens Technical College"},{"@type":"HighSchool","name":"North Oconee High School"}],
-              "knowsAbout":["HVAC","Heating","Air conditioning"]}
-    page("/about/trey-hale/", "Meet Trey Hale, Owner | Hale's Heating & Cooling | Watkinsville, GA",
-         "Meet Trey Hale, owner of Hale's Heating & Cooling. Raised in Oconee County, trained at Athens Technical College and licensed in 2018, Trey built Hale's in Watkinsville, GA.",
-         owner, [person, crumbs_schema([("Home","/"),("About","/about/"),("Trey Hale","/about/trey-hale/")])], "0.6")
+<div class="btns">{book_btn()}</div>
+</div></div></div></section>
+
+<section class="band"><div class="wrap layout"><div class="prose">
+<h2>Local, honest and here for the long haul</h2>
+<p>Hale's Heating &amp; Cooling is a locally owned and operated small business in Watkinsville, Georgia, specializing in HVAC service and installation for homes and light commercial buildings. Our goal is simple: deliver high-quality work at a fair price, and treat every customer the way we'd want our own families treated.</p>
+<p>Today we're a team of approximately 20 — service technicians, install crews and office staff — working out of our shop at 1120 Mars Hill Road. When you call, you reach our local office. When a tech shows up, it's someone who lives and works in this community.</p>
+<h2>What we stand for</h2>
+<ul><li><b>Honesty.</b> We tell you what's actually wrong and what it actually needs — nothing more.</li><li><b>Transparent communication.</b> Clear options and pricing before work starts, and updates along the way.</li><li><b>Quality work.</b> NATE-certified technicians, quality parts and installs done to manufacturer standards.</li><li><b>Customer satisfaction.</b> We're not done until you're comfortable.</li></ul>
+<h2>Credentials</h2>
+<ul><li>Carrier Factory Authorized Dealer</li><li>NATE-certified technicians</li><li>Better Business Bureau accredited since April 2020 with an A+ rating</li><li>Licensed Georgia conditioned air contractor — {LICENSE}</li></ul>
+</div>{sidebar()}</div></section>{reviews_block(3)}{cta_band()}'''
+    page("/about/", "About Hale's & Owner Trey Hale | Watkinsville, GA HVAC Company",
+         "Meet Trey Hale and the team at Hale's Heating & Cooling, a locally owned HVAC company in Watkinsville, GA. Carrier Factory Authorized Dealer, NATE-certified, BBB A+.",
+         about, [PERSON, crumbs_schema([("Home","/"),("About","/about/")])], "0.6")
+
+    # Old owner URL -> About page section
+    redir = f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Trey Hale | Hale\'s Heating &amp; Cooling</title><link rel="canonical" href="{SITE}/about/#trey-hale"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../index.html#trey-hale" ></head><body><a href="../index.html#trey-hale">Meet Trey Hale</a></body></html>' if PREVIEW else f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Trey Hale | Hale\'s Heating &amp; Cooling</title><link rel="canonical" href="{SITE}/about/#trey-hale"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/about/#trey-hale"></head><body><a href="/about/#trey-hale">Meet Trey Hale</a></body></html>'
+    os.makedirs(os.path.join(OUT, "about", "trey-hale"), exist_ok=True)
+    open(os.path.join(OUT, "about", "trey-hale", "index.html"), "w").write(redir)
 
     # Contact
     def contact():
