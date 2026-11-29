@@ -227,10 +227,11 @@ a.card:hover h3{color:var(--red)}
 .owner-teaser h3{margin:0 0 6px}
 .owner-teaser p{color:var(--muted);font-size:16px;margin:0 0 12px}
 
-.owner-mini{display:flex;gap:20px;align-items:flex-start;border-top:1px solid var(--line);padding-top:24px;margin-top:2em}
-.owner-mini img{width:120px;height:120px;object-fit:cover;flex:none;border-radius:var(--r)}
-.owner-mini h3{margin:0 0 6px;font-size:20px}
-.owner-mini p{font-size:16px;color:var(--muted);margin:0 0 .7em}
+.owner-mini{display:flex;gap:26px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:var(--r);padding:24px;margin-top:2em}
+.owner-mini img{width:190px;height:190px;object-fit:cover;flex:none;border-radius:var(--r);border-bottom:4px solid var(--red)}
+.owner-mini h3{margin:0 0 8px;font-size:26px;font-style:italic;font-weight:900}
+.owner-mini p{font-size:17px;color:var(--ink);margin:0 0 .8em}
+.owner-mini p:last-child{margin:0}
 
 /* Contact */
 .info{list-style:none;padding:0;margin:0;display:grid;gap:18px}
