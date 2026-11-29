@@ -152,6 +152,7 @@ def schema_business():
      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "07:00", "closes": "19:00"}],
      "areaServed": [{"@type": "City", "name": f"{c['name']}, GA"} for c in CITIES],
      "sameAs": [FB, IG],
+     "founder": {"@type": "Person", "@id": SITE + "/about/trey-hale/#trey", "name": "Trey Hale"},
      "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": BOOK, "actionPlatform": ["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]}, "name": "Schedule HVAC service"},
      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "HVAC Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["nav"], "url": f"{SITE}/{s['slug']}/"}} for s in SERVICES]},
     }
@@ -249,7 +250,7 @@ def footer():
 <div><h4>Services</h4><ul>{svc}<li><a href="{u('/financing/')}">Financing</a></li></ul></div>
 <div><h4>Service Areas</h4><ul>{areas}</ul></div>
 <div><h4>Company</h4><ul>
-<li><a href="{u('/about/')}">About Hale's</a></li><li><a href="{u('/reviews/')}">Reviews</a></li><li><a href="{u('/contact/')}">Contact</a></li>
+<li><a href="{u('/about/')}">About Hale's</a></li><li><a href="{u('/about/trey-hale/')}">Meet the Owner</a></li><li><a href="{u('/reviews/')}">Reviews</a></li><li><a href="{u('/contact/')}">Contact</a></li>
 <li><a href="{BOOK}" target="_blank" rel="noopener">Schedule Online</a></li>
 <li><a href="{u('/privacy/')}">Privacy Policy</a></li><li><a href="{u('/accessibility-statement/')}">Accessibility</a></li></ul>
 <img src="{asset('assets/img/carrier-logo-white.png')}" alt="Carrier Factory Authorized Dealer" width="120" height="48" loading="lazy" style="margin-top:18px">
@@ -541,6 +542,8 @@ def build():
 <h2>Local, honest and here for the long haul</h2>
 <p>Hale's Heating &amp; Cooling is a locally owned and operated small business in Watkinsville, Georgia, specializing in HVAC service and installation for homes and light commercial buildings. Our goal is simple: deliver high-quality work at a fair price, and treat every customer the way we'd want our own families treated.</p>
 <p>Today we're a team of approximately 20 — service technicians, install crews and office staff — working out of our shop at 1120 Mars Hill Road. When you call, you reach our local office. When a tech shows up, it's someone who lives and works in this community.</p>
+<div class="owner-teaser"><img src="{asset('assets/img/trey-hale-sm.jpg')}" alt="Trey Hale, owner of Hale's Heating &amp; Cooling" width="160" height="160" loading="lazy">
+<div><h3>Meet the owner, Trey Hale</h3><p>Raised in Oconee County, trained at Athens Technical College and licensed in 2018, Trey built Hale's from the ground up right here in Watkinsville.</p><a class="btn btn-line" href="{u('/about/trey-hale/')}">Read Trey's story</a></div></div>
 <h2>What we stand for</h2>
 <ul><li><b>Honesty.</b> We tell you what's actually wrong and what it actually needs — nothing more.</li><li><b>Transparent communication.</b> Clear options and pricing before work starts, and updates along the way.</li><li><b>Quality work.</b> NATE-certified technicians, quality parts and installs done to manufacturer standards.</li><li><b>Customer satisfaction.</b> We're not done until you're comfortable.</li></ul>
 <h2>Credentials</h2>
@@ -549,6 +552,40 @@ def build():
     page("/about/", "About Us | Locally Owned HVAC Company in Watkinsville, GA | Hale's",
          "Hale's Heating & Cooling is a locally owned HVAC company in Watkinsville, GA. Carrier Factory Authorized Dealer, NATE-certified techs, BBB A+ rated.",
          about, [crumbs_schema([("Home","/"),("About","/about/")])], "0.6")
+
+    # Meet the owner
+    def owner():
+        return page_hero("Meet Trey Hale, Owner of Hale's Heating &amp; Cooling", "Behind every successful business is a story. Here's a little about the man behind Hale's.", [("Home","/"),("About","/about/"),("Trey Hale","/about/trey-hale/")]) + f'''
+<section class="band"><div class="wrap owner">
+<figure class="owner-photo"><img src="{asset('assets/img/trey-hale.jpg')}" alt="Trey Hale, owner of Hale's Heating &amp; Cooling in Watkinsville, GA" width="900" height="900">
+<figcaption><b>Trey Hale</b>Owner, Hale's Heating &amp; Cooling</figcaption>
+<dl class="facts">
+<div><dt>Hometown</dt><dd>Born in Lawrenceville, GA; Oconee County since 2007</dd></div>
+<div><dt>High school</dt><dd>North Oconee High School, Class of 2010</dd></div>
+<div><dt>Trade school</dt><dd>Athens Technical College, HVAC</dd></div>
+<div><dt>Licensed</dt><dd>Georgia HVAC license, 2018</dd></div>
+</dl></figure>
+<div class="prose">
+<h2>Oconee County roots</h2>
+<p>Trey Hale was born in Lawrenceville, Georgia, and spent part of his childhood in Snellville before moving with his family to Oconee County in 2007. He attended North Oconee High School, where he played football for the North Oconee Titans, graduating in 2010.</p>
+<h2>Learning the trade</h2>
+<p>After high school, Trey attended Athens Technical College to pursue his HVAC trade education. He began his career working for a small HVAC company, gaining hands-on experience and building the foundation for what would eventually become his own business.</p>
+<h2>Starting Hale's Heating &amp; Cooling</h2>
+<p>In 2018, Trey earned his HVAC license, and shortly after, Hale's Heating &amp; Cooling was born. What started as a dream has grown into a rapidly growing, locally owned company right here in Watkinsville, Georgia, proudly serving Athens, Oconee County and the surrounding communities.</p>
+<h2>Family first</h2>
+<p>Outside of work, Trey is a husband to his wife, Emily, and in 2026 they welcomed their first child, Weston. His family is a big part of the life he works so hard to build.</p>
+<p>We're proud of how far Hale's has come and excited about what the future holds. Thank you to our customers and community for supporting a locally owned business and allowing us to serve your homes and families.</p>
+<p class="tagline">Locally owned. Locally operated. Built on hard work.</p>
+<div class="btns">{book_btn()}<a class="btn btn-line" href="{u('/about/')}">About Hale's</a></div>
+</div></div></section>
+{reviews_block(3)}{cta_band()}'''
+    person = {"@context":"https://schema.org","@type":"Person","@id":SITE+"/about/trey-hale/#trey","name":"Trey Hale","jobTitle":"Owner",
+              "worksFor":{"@id":SITE+"/#business"},"image":SITE+"/assets/img/trey-hale.jpg","url":SITE+"/about/trey-hale/",
+              "alumniOf":[{"@type":"EducationalOrganization","name":"Athens Technical College"},{"@type":"HighSchool","name":"North Oconee High School"}],
+              "knowsAbout":["HVAC","Heating","Air conditioning"]}
+    page("/about/trey-hale/", "Meet Trey Hale, Owner | Hale's Heating & Cooling | Watkinsville, GA",
+         "Meet Trey Hale, owner of Hale's Heating & Cooling. Raised in Oconee County, trained at Athens Technical College and licensed in 2018, Trey built Hale's in Watkinsville, GA.",
+         owner, [person, crumbs_schema([("Home","/"),("About","/about/"),("Trey Hale","/about/trey-hale/")])], "0.6")
 
     # Contact
     def contact():
