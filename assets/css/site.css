@@ -236,6 +236,9 @@ a.card:hover h3{color:var(--red)}
 .owner-mini .owner-tag{font:900 20px/1.25 var(--head);font-style:italic;color:var(--navy);border-left:4px solid var(--red);padding-left:12px;margin-top:1em}
 @media (min-width:861px){.owner-mini img{position:sticky;top:110px}}
 
+.svc-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:18px}
+.svc-desc{display:block;color:var(--muted);font-size:16px;margin-top:-6px}
+
 /* Contact */
 .info{list-style:none;padding:0;margin:0;display:grid;gap:18px}
 .info li{display:flex;gap:14px}
@@ -271,6 +274,16 @@ form.qf{display:grid;gap:14px}
 .mbar{display:none}
 
 
+
+/* Touch-friendly link targets on phones/tablets */
+@media (max-width:1240px), (pointer:coarse){
+  .footer ul{gap:0}
+  .footer ul a{display:flex;align-items:center;min-height:44px}
+  .side ul li:has(a){padding:0}
+  .side ul a{display:flex;align-items:center;min-height:44px}
+  .topbar a{display:inline-flex;align-items:center;min-height:36px}
+  .crumbs a{display:inline-flex;align-items:center;min-height:32px}
+}
 @media (max-width:1240px){
   .nav{display:none}
   .burger{display:block}

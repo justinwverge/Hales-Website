@@ -487,7 +487,7 @@ def city_page(c):
            (f"Do you charge extra to come to {n}?", f"Call us at {PHONE} and we'll explain our service call fee for your address up front.")]
     def b():
         near = "".join(f'<li><a href="{u("/service-areas/"+x+"/")}">{ic("pin")}{CITY[x]["name"]}</a></li>' for x in c["near"])
-        svc = "".join(f'<li><a href="{u("/"+s["slug"]+"/")}"><b>{E(s["nav"])}</b></a> — {E(s["short"])}</li>' for s in SERVICES)
+        svc = "".join(f'<li><a class="svc-link" href="{u("/"+s["slug"]+"/")}">{E(s["nav"])}</a><span class="svc-desc">{E(s["short"])}</span></li>' for s in SERVICES)
         return page_hero(f"HVAC Service in {n}, GA", c["intro"], [("Home","/"),("Service Areas","/service-areas/"),(f"{n}, GA",path)]) + trust_strip() + f'''
 <section class="band"><div class="wrap layout"><div class="prose">
 <h2>Heating &amp; air conditioning for {n} homes and businesses</h2>
