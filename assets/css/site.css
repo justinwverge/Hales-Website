@@ -234,7 +234,7 @@ a.card:hover h3{color:var(--red)}
 .owner-mini p{font-size:17px;color:var(--ink);margin:0 0 .8em}
 .owner-mini p:last-child{margin:0}
 .owner-mini .owner-tag{font:900 20px/1.25 var(--head);font-style:italic;color:var(--navy);border-left:4px solid var(--red);padding-left:12px;margin-top:1em}
-.owner-mini img{position:sticky;top:110px}
+@media (min-width:861px){.owner-mini img{position:sticky;top:110px}}
 
 /* Contact */
 .info{list-style:none;padding:0;margin:0;display:grid;gap:18px}
