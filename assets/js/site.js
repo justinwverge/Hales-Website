@@ -7,9 +7,10 @@
       burger.setAttribute('aria-expanded', String(!open));
       mnav.classList.toggle('open', !open);
       document.body.style.overflow = open ? '' : 'hidden';
+      document.body.classList.toggle('menu-open', !open);
     });
     mnav.addEventListener('click', e => {
-      if (e.target.closest('a')) { burger.setAttribute('aria-expanded', 'false'); mnav.classList.remove('open'); document.body.style.overflow = ''; }
+      if (e.target.closest('a')) { burger.setAttribute('aria-expanded', 'false'); mnav.classList.remove('open'); document.body.style.overflow = ''; document.body.classList.remove('menu-open'); }
     });
   }
 
