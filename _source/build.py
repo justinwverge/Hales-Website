@@ -21,7 +21,7 @@ LICENSE = "GA CR110362"
 FB = "https://www.facebook.com/HalesHVAC"
 IG = "https://www.instagram.com/haleshvac"
 FINANCE = "https://retailservices.wellsfargo.com/pl/0030086094"
-GREVIEWS = "https://www.google.com/maps/search/?api=1&query=Hale%27s+Heating+%26+Cooling+1120+Mars+Hill+Rd+Watkinsville+GA"
+GREVIEWS = "https://maps.google.com/?cid=1993979847010535301"
 HOURS_TXT = "Mon–Sun 7:00 AM – 7:00 PM"
 TODAY = date.today().isoformat()
 E = html.escape
@@ -120,17 +120,27 @@ CITIES = [
 ]
 CITY = {c["slug"]: c for c in CITIES}
 
-# Paraphrased from reviews on the current haleshvac.com/reviews page.
+
+# Real Google reviews (verbatim), pulled from Hale's Google listing on 2026-11-29.
+# Google rating at that time: 5.0 from 112 reviews. Update GOOGLE_RATING / GOOGLE_COUNT when refreshing.
+GOOGLE_RATING = "5.0"
+GOOGLE_COUNT = 112
 REVIEWS = [
- ("Heather Gray-Jordan", "Residential AC service", "Robert showed up on time, was polite and knowledgeable, gave the AC a thorough check and pointed out the repairs it needed that day. Very satisfied with the service."),
- ("Andrew C.", "New system installation", "Hale's installed a new system at a great price. The technicians were knowledgeable and respectful, and he'll be hiring them again."),
- ("Pam Phillips", "Residential service", "Quick to respond, with a knowledgeable and courteous team."),
- ("Preston Willis", "Multi-unit service", "Hale's took good care of all four of his units."),
- ("John Alexander", "Commercial service", "Uses Hale's for commercial service, is happy with the results and recommends giving them a call."),
- ("Flex Storage Bogart", "Commercial customer", "Praises the company and its people and highly recommends Hale's."),
- ("Joseph Coleman", "Residential service", "Called the service outstanding."),
- ("David C.", "Residential service", "Couldn't be happier with the service."),
+ ("Debrah-Marie J.", "Great service by Chris and Jackson. I'm so thankful for Hales and that they were able to get us serviced right away! Thank you all so much!!!"),
+ ("M. T.", "Chris and Brock performed seasonal maintenance and did a preventive parts replacement to keep equipment in good working order. Efficient and expertise is obvious. Hales is awesome wish I could have Hales at every property in any state."),
+ ("Taylor D.", "We were having an urgent HVAC issue around midnight and I called first thing in the morning and Christopher Anderson came out to our house within a couple of hours. Quick service, and Christopher knew his stuff and was willing to walk me through our unit so that I could better understand what was going wrong. Highly recommend!"),
+ ("Connor S.", "Justin is the man. He came again when another team member from earlier in the week wasn't able to find the root cause of our issue. Within a few minutes he was able to figure out what was actually wrong, explained the issue in depth, and got to work on fixing it for us.\n\nHe had replacement parts in his work van and spent about 2 hours at our home replacing, testing, and ensuring everything was in good working order late on a Friday afternoon/evening.\n\nCannot say enough good things about this company and team. Just after a few visits they've instilled a level of trust that is hard to come by nowadays. Very thankful and appreciative to have an HVAC company like this nearby."),
+ ("Brad S.", "Highly recommend Hale’s! I had an out-of-the-ordinary request to install a service door in my plenum for easy drain pan access. They found a purpose-built insulated door and did a clean, airtight installation. They also performed thorough routine maintenance on our AC and furnace, resolving a few minor issues before they became major problems. This is the second time we’ve used Hale's, and once again, the work was done right the first time, on time, and at a reasonable price. Their extra efforts to provide great customer service are very much appreciated!"),
+ ("Sarah H.", "Fantastic customer service! We were recommended Hales as a bi-annual tune up company, but they’ve been great for other services too. They came the same day we called when we were having company and the air conditioner was struggling. Very thorough at explaining everything and transparent pricing. We are continuing happy customers and recommenders."),
+ ("Rachel J.", "Chris went above and beyond to show up quickly, fix our AC unit and even checked several extra things while he was here based on our last service call. Everything is working great. We have been very happy with Hale. Everyone is friendly, professional and they provide wonderful service. Also love seeing their sponsorship at many the local sporting events!"),
+ ("David E.", "These guys are awesome!! Did a total cleaning of our HVAC. Very thorough, knowledgeable, detailed, and also did a great job cleaning up after.\nThey also came back on short notice to help with an HVAC duct move when we had some structural work done.\nI would enthusiastically recommend and we use them for regular mantenaince as well."),
+ ("Jay R.", "We had an issue arise with our system tonight and Hale’s Heating and Cooling was at our house within an hour! Chris did a wonderful job diagnosing the issue and got us back on track in no time. He was kind, communicative and professional. Will continue to use Hale’s for our maintenance and urgent needs!"),
+ ("Sean S.", "I can’t imagine giving a higher rating than the one I think Hales has earned for our family. They have gone above & beyond to serve us & give us what we need. All of their employees have been kind & professional. Our house is in WAY better shape after the work they’ve done for us. We will continue to use them for all our HVAC needs! No doubt about it!"),
+ ("Jolene G.", "Hale is the BEST!!!! They found my part and got us up and running the same day! It was 88 degrees in my house! (When other companies said it was not possible!). I love these folks. They have earned my business!"),
+ ("Claire P.", "Great customer service and came out quickly to fix my unit. Jackson and Justin explained everything going on with my unit and fixed it in a timely manner. Would definitely use Hales again in the future!"),
+ ("Tammy B.", "I put in a service call. Justin and Brennan came out promptly. They were wonderful! They got my A/C running efficiently. They explained everything and showed me pictures.\n\nThey put 3lbs of coolant in my system and replaced two capacitors.\n\nJames is also wonderful. He came last time and replaced a fan I think.\n\nMacy works the phones/back office and is great. I adore her!\n\nTrey Hale, the owner runs a top notch HVAC Company. He and every employee that I’ve met are honest, hard working, customer focused, professional and friendly.\n\nI highly recommend this place and getting their maintenance plan. You won’t be disappointed- I promise."),
 ]
+HOME_PICKS = ["Taylor D.", "Jolene G.", "Sarah H."]
 
 HOME_FAQ = [
  ("What areas does Hale's Heating & Cooling serve?", "We're based at 1120 Mars Hill Road in Watkinsville and serve Watkinsville, Athens, Bogart, Bishop, Statham, Winder, Monroe, Winterville and the surrounding Oconee, Clarke, Barrow and Walton County areas."),
@@ -291,10 +301,18 @@ def faq_block(faq, title="Frequently asked questions"):
     items = "".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
     return f'<section class="band"><div class="wrap"><h2>{title}</h2><div class="faq">{items}</div></div></section>'
 
+def review_card(nm, t):
+    paras = "".join(f"<p>{E(x.strip())}</p>" for x in t.split("\n") if x.strip())
+    return f'<article class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">{STAR*5}</div><div class="rtext">{paras}</div><footer>{E(nm)}<small>Google review</small></footer></article>'
+
+def rating_badge():
+    return f'<a class="gbadge" href="{GREVIEWS}" target="_blank" rel="noopener"><b>{GOOGLE_RATING}</b><span class="stars" aria-hidden="true">{STAR*5}</span><span>{GOOGLE_COUNT} Google reviews</span></a>'
+
 def reviews_block(n=3, more=True):
-    cards = "".join(f'<article class="review"><div class="stars" aria-hidden="true">{STAR*5}</div><p>{E(t)}</p><footer>{E(nm)}<small>{E(k)}</small></footer></article>' for nm, k, t in REVIEWS[:n])
-    m = f'<div class="btns" style="margin-top:26px"><a class="btn btn-line" href="{u("/reviews/")}">Read more reviews</a><a class="btn btn-line" href="{GREVIEWS}" target="_blank" rel="noopener">See us on Google</a></div>' if more else ""
-    return f'<section class="band paper"><div class="wrap"><div class="sec-head"><div><h2>What our customers say</h2></div><p class="lead">Neighbors across Oconee and Clarke County trust Hale\'s with their comfort.</p></div><div class="grid g3">{cards}</div>{m}</div></section>'
+    picks = [r for r in REVIEWS if r[0] in HOME_PICKS][:n] or REVIEWS[:n]
+    cards = "".join(review_card(nm, t) for nm, t in picks)
+    m = f'<div class="btns" style="margin-top:26px"><a class="btn btn-line" href="{u("/reviews/")}">Read more reviews</a><a class="btn btn-line" href="{GREVIEWS}" target="_blank" rel="noopener">See all {GOOGLE_COUNT} on Google</a></div>' if more else ""
+    return f'<section class="band paper"><div class="wrap"><div class="sec-head"><div><h2>What our customers say</h2></div>{rating_badge()}</div><div class="grid g3">{cards}</div>{m}</div></section>'
 
 def cta_band(h="Need heating or AC service?", p="Book online in under a minute, or call and talk to a real person in our Watkinsville office."):
     return f'<section class="band cta"><div class="wrap"><div><h2>{h}</h2><p>{p}</p></div><div class="btns">{book_btn()}{call_btn("btn btn-white")}</div></div></section>'
@@ -529,14 +547,16 @@ def build():
 
     # Reviews
     def rev():
-        cards = "".join(f'<article class="review"><div class="stars" aria-hidden="true">{STAR*5}</div><p>{E(t)}</p><footer>{E(nm)}<small>{E(k)}</small></footer></article>' for nm,k,t in REVIEWS)
-        return page_hero("Customer Reviews", "See what homeowners and businesses across Watkinsville, Athens and Oconee County say about Hale's Heating &amp; Cooling.", [("Home","/"),("Reviews","/reviews/")]) + f'''
-<section class="band paper"><div class="wrap"><div class="grid g3">{cards}</div>
+        cards = "".join(review_card(nm, t) for nm, t in REVIEWS)
+        return page_hero("Customer Reviews", f"Hale's Heating &amp; Cooling is rated {GOOGLE_RATING} stars from {GOOGLE_COUNT} Google reviews. Here's what homeowners and businesses across Watkinsville, Athens and Oconee County are saying.", [("Home","/"),("Reviews","/reviews/")]) + f'''
+<section class="band paper"><div class="wrap">
+<div class="rev-summary">{rating_badge()}<div class="btns"><a class="btn btn-red" href="{GREVIEWS}" target="_blank" rel="noopener">Read all reviews on Google</a></div></div>
+<div class="rev-wall">{cards}</div>
 <div class="callout" style="background:#fff;margin-top:32px"><h3>Had a great experience?</h3><p>Reviews help our neighbors find a contractor they can trust. We'd be grateful if you shared yours.</p>
 <div class="btns"><a class="btn btn-red" href="{GREVIEWS}" target="_blank" rel="noopener">Review us on Google</a><a class="btn btn-line" href="{FB}/reviews" target="_blank" rel="noopener">{ic("fb")}Review us on Facebook</a></div></div>
 </div></section>{cta_band()}'''
     page("/reviews/", "Reviews | Hale's Heating & Cooling | Watkinsville, GA HVAC",
-         "Read customer reviews of Hale's Heating & Cooling — HVAC repair, maintenance and installation in Watkinsville, Athens and Oconee County, GA. BBB A+ rated.",
+         "Hale's Heating & Cooling is rated 5.0 stars from 112 Google reviews. Read what customers in Watkinsville, Athens and Oconee County, GA say about our HVAC service.",
          rev, [crumbs_schema([("Home","/"),("Reviews","/reviews/")])], "0.6")
 
     # About
