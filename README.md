@@ -1,6 +1,7 @@
-# Hale's Heating & Cooling — website (internal preview)
+# Hale's Heating & Cooling — haleshvac.com (production)
 
-Temporary internal preview of the new haleshvac.com. Hidden from search engines (noindex + robots.txt Disallow).
+This branch is what Netlify publishes to haleshvac.com.
 
-- Rebuild: `cd _source && python3 build.py --github` (preview), `python3 build.py` (production → dist/ for haleshvac.com)
-- Schedule Now buttons → https://appointments.fieldedge.com/book/haleshvac
+- `site/` — the live website (built output)
+- `_source/` — generator: `cd _source && python3 build.py` writes `dist/`; copy it into `site/`
+- Contact form submissions arrive in Netlify → Forms (set email notifications to office@haleshvac.com)

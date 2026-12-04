@@ -25,6 +25,8 @@ GREVIEWS = "https://maps.google.com/?cid=1993979847010535301"
 HOURS_TXT = "Mon–Sun 7:00 AM – 7:00 PM"
 TODAY = date.today().isoformat()
 E = html.escape
+FORM_OPEN = ('<form class="qf" name="service-request" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-hosted><input type="hidden" name="form-name" value="service-request">'
+             if not PREVIEW else '<form class="qf" name="service-request">')
 
 # ---------------------------------------------------------------- icons
 I = {
@@ -609,7 +611,7 @@ def build():
 <div style="margin-top:28px">{mapel}</div>
 </div>
 <div class="callout" style="margin:0"><h2 style="font-size:32px">Request service</h2><p style="color:var(--muted)">Fastest option: <a href="{BOOK}" target="_blank" rel="noopener"><b>book online</b></a>. Or send us the details and our office will reach out.</p>
-<form class="qf" name="service-request">
+{FORM_OPEN}
 <div class="row"><label>Name<input name="Name" autocomplete="name" required></label><label>Phone<input name="Phone" type="tel" autocomplete="tel" required></label></div>
 <label>Email<input name="Email" type="email" autocomplete="email"></label>
 <label>Service address<input name="Address" autocomplete="street-address"></label>
@@ -617,7 +619,7 @@ def build():
 <label>Preferred time<select name="Preferred time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label></div>
 <label>How did you hear about us?<input name="Referral"></label>
 <label>Tell us what's going on<textarea name="Comments" rows="4"></textarea></label>
-<button class="btn btn-red" type="submit">Send request</button><p class="msg" aria-live="polite"></p>
+<p hidden><label>Leave this empty <input name="bot-field"></label></p><button class="btn btn-red" type="submit">Send request</button><p class="msg" aria-live="polite"></p>
 </form></div>
 </div></section>
 <section class="band paper"><div class="wrap"><h2>Service areas</h2>{areas_list()}</div></section>'''
@@ -655,6 +657,13 @@ def build():
 <p>If you have trouble using any part of this website, please call us at <a href="tel:{TEL}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>, and we'll be glad to help you schedule service or get the information you need.</p>
 </div></section>'''
     page("/accessibility-statement/", "Accessibility Statement | Hale's Heating & Cooling", "Accessibility statement for the Hale's Heating & Cooling website.", access, (), "0.2")
+
+    # Thank-you page after contact form
+    def thanks():
+        return f'<section class="phero"><div class="wrap"><h1>Thanks — we got your request</h1><p class="lead">Our office will reach out shortly. Need help sooner? Call <a href="tel:{TEL}">{PHONE}</a> or book a time online.</p><div class="btns" style="margin-top:22px">{book_btn()}<a class="btn btn-line" href="{u("/")}">Back to homepage</a></div></div></section>' + SWOOSH
+    global CUR
+    CUR = "/thank-you/"
+    write("/thank-you/", head("Thank You | Hale's Heating & Cooling", "Thanks for contacting Hale's Heating & Cooling.", "/thank-you/").replace('content="index,follow,max-image-preview:large"', 'content="noindex"') + header() + thanks() + footer())
 
     # 404
     def nf():

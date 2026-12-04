@@ -1,0 +1,9 @@
+# Netlify deploys the pre-built site in /site. No build step needed.
+[build]
+  publish = "site"
+  command = ""
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
