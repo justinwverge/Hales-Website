@@ -1,7 +1,15 @@
-# Netlify deploys the pre-built site in /site. No build step needed.
+# Netlify deploys the pre-built site in /site.
+#   production branch -> haleshvac.com (live)
+#   staging branch    -> staging--<site>.netlify.app (private test link, hidden from Google)
 [build]
   publish = "site"
   command = ""
+
+# Test links (staging branch + pull-request previews) tell search engines to stay out.
+[context.branch-deploy]
+  command = "printf '/*\\n  X-Robots-Tag: noindex, nofollow\\n' > site/_headers"
+[context.deploy-preview]
+  command = "printf '/*\\n  X-Robots-Tag: noindex, nofollow\\n' > site/_headers"
 
 [[headers]]
   for = "/assets/*"
