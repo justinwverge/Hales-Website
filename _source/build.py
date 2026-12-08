@@ -4,7 +4,7 @@
 python3 build.py            -> dist/     (production: clean /folder/ URLs, deploy this)
 python3 build.py --preview  -> preview/  (relative .../index.html links for local/artifact preview)
 """
-import json, os, shutil, sys, html
+import json, os, re, shutil, sys, html
 from datetime import date
 
 GITHUB = "--github" in sys.argv
@@ -25,6 +25,8 @@ GREVIEWS = "https://maps.google.com/?cid=1993979847010535301"
 HOURS_TXT = "Mon–Sun 7:00 AM – 7:00 PM"
 TODAY = date.today().isoformat()
 E = html.escape
+FORM_OPEN = ('<form class="qf" name="service-request" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-hosted><input type="hidden" name="form-name" value="service-request">'
+             if not PREVIEW else '<form class="qf" name="service-request">')
 
 # ---------------------------------------------------------------- icons
 I = {
@@ -202,7 +204,7 @@ def head(title, desc, path, extra_ld=()):
 <link rel="apple-touch-icon" href="{asset('apple-touch-icon.png')}">
 <link rel="manifest" href="{asset('site.webmanifest')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{asset('assets/css/site.css')}">
 {ld}
 </head>
@@ -325,7 +327,13 @@ def sidebar(current=None):
 <div class="box"><h3>Why Hale's</h3><ul><li>Carrier Factory Authorized Dealer</li><li>NATE-certified technicians</li><li>BBB A+ rated</li><li>Upfront options before work starts</li><li>Locally owned in Watkinsville</li></ul></div>
 </aside>'''
 
+_AMP_HEAD = re.compile(r"(<h[1-3][^>]*>)(.*?)(</h[1-3]>)", re.S)
+def _fix_amps(html_):
+    # The italic headline font draws "&" as a curly glyph; use a plain one inside headings.
+    return _AMP_HEAD.sub(lambda m: m.group(1) + m.group(2).replace("&amp;", '<span class="amp">&amp;</span>') + m.group(3), html_)
+
 def write(path, content):
+    content = _fix_amps(content)
     out = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404/":
         out = os.path.join(OUT, "404.html")
@@ -609,7 +617,7 @@ def build():
 <div style="margin-top:28px">{mapel}</div>
 </div>
 <div class="callout" style="margin:0"><h2 style="font-size:32px">Request service</h2><p style="color:var(--muted)">Fastest option: <a href="{BOOK}" target="_blank" rel="noopener"><b>book online</b></a>. Or send us the details and our office will reach out.</p>
-<form class="qf" name="service-request">
+{FORM_OPEN}
 <div class="row"><label>Name<input name="Name" autocomplete="name" required></label><label>Phone<input name="Phone" type="tel" autocomplete="tel" required></label></div>
 <label>Email<input name="Email" type="email" autocomplete="email"></label>
 <label>Service address<input name="Address" autocomplete="street-address"></label>
@@ -617,7 +625,7 @@ def build():
 <label>Preferred time<select name="Preferred time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label></div>
 <label>How did you hear about us?<input name="Referral"></label>
 <label>Tell us what's going on<textarea name="Comments" rows="4"></textarea></label>
-<button class="btn btn-red" type="submit">Send request</button><p class="msg" aria-live="polite"></p>
+<p hidden><label>Leave this empty <input name="bot-field"></label></p><button class="btn btn-red" type="submit">Send request</button><p class="msg" aria-live="polite"></p>
 </form></div>
 </div></section>
 <section class="band paper"><div class="wrap"><h2>Service areas</h2>{areas_list()}</div></section>'''
@@ -655,6 +663,13 @@ def build():
 <p>If you have trouble using any part of this website, please call us at <a href="tel:{TEL}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>, and we'll be glad to help you schedule service or get the information you need.</p>
 </div></section>'''
     page("/accessibility-statement/", "Accessibility Statement | Hale's Heating & Cooling", "Accessibility statement for the Hale's Heating & Cooling website.", access, (), "0.2")
+
+    # Thank-you page after contact form
+    def thanks():
+        return f'<section class="phero"><div class="wrap"><h1>Thanks — we got your request</h1><p class="lead">Our office will reach out shortly. Need help sooner? Call <a href="tel:{TEL}">{PHONE}</a> or book a time online.</p><div class="btns" style="margin-top:22px">{book_btn()}<a class="btn btn-line" href="{u("/")}">Back to homepage</a></div></div></section>' + SWOOSH
+    global CUR
+    CUR = "/thank-you/"
+    write("/thank-you/", head("Thank You | Hale's Heating & Cooling", "Thanks for contacting Hale's Heating & Cooling.", "/thank-you/").replace('content="index,follow,max-image-preview:large"', 'content="noindex"') + header() + thanks() + footer())
 
     # 404
     def nf():
