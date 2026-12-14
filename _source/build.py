@@ -399,7 +399,7 @@ def home_body():
 <li><h3>You choose the fix</h3><p>Clear options and pricing before we start. No pressure, no surprises.</p></li>
 <li><h3>Comfort restored</h3><p>We fix it with quality parts, clean up and make sure it's running right.</p></li>
 </ol></div></section>
-<section class="band promo"><div class="wrap"><div><h2>Don't wait for the first 95° day</h2><p>A spring and fall tune-up catches weak parts before they fail, keeps your energy bills down and protects your equipment. Ask about our maintenance plans — members get priority when the heat hits.</p></div>
+<section class="band promo"><div class="wrap"><div><h2>Don't wait for the first 95° day</h2><p>A spring and fall tune-up catches weak parts before they fail, keeps your energy bills down and protects your equipment. Ask about our maintenance plans.</p></div>
 <div class="btns">{book_btn("Book a Tune-Up","btn btn-white")}</div></div></section>
 {reviews_block()}
 <section class="band"><div class="wrap"><div class="sec-head"><div><h2>Proudly serving Oconee County &amp; beyond</h2></div><p class="lead">Based on Mars Hill Road in Watkinsville, we cover Oconee, Clarke, Barrow and Walton Counties.</p></div>{areas_list()}</div></section>
@@ -455,7 +455,7 @@ SVC_PAGES = {
 <h2>Why maintenance matters in Georgia</h2>
 <p>Our long, humid summers make your air conditioner or heat pump work harder than in most of the country. Dirt on the coils, weak capacitors and clogged drains are the most common reasons systems fail in July — and nearly all of them are caught during a routine tune-up.</p>
 <ul><li><b>Fewer breakdowns.</b> Small problems get fixed before they become big ones.</li><li><b>Lower energy bills.</b> A clean, properly running system uses less power.</li><li><b>Longer equipment life.</b> Regular care helps your system last years longer.</li><li><b>Better comfort and air quality.</b> Clean coils and drains mean better airflow and less moisture.</li></ul>
-<div class="callout"><h3>Maintenance plans</h3><p>We recommend two visits a year: cooling in the spring and heating in the fall. Our maintenance plans make it automatic — and plan members get priority scheduling during peak-season breakdowns. Call or book online and ask about plan options.</p></div>''',
+<div class="callout"><h3>Maintenance plans</h3><p>We recommend two visits a year: cooling in the spring and heating in the fall. Our maintenance plans make it automatic. Call or book online and ask about plan options.</p></div>''',
  faq=[("How often should my HVAC system be serviced?", "Twice a year is best: once in the spring before cooling season and once in the fall before heating season. Heat pumps run year-round in Georgia, so both visits matter."),
       ("Do you maintain brands other than Carrier?", "Yes. We service Carrier systems and most other major brands."),
       ("How long does a tune-up take?", "Most residential tune-ups take about an hour per system."),
