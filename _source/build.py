@@ -25,8 +25,9 @@ GREVIEWS = "https://maps.google.com/?cid=1993979847010535301"
 HOURS_TXT = "Mon–Sun 7:00 AM – 7:00 PM"
 TODAY = date.today().isoformat()
 E = html.escape
-FORM_OPEN = ('<form class="qf" name="service-request" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-hosted><input type="hidden" name="form-name" value="service-request">'
-             if not PREVIEW else '<form class="qf" name="service-request">')
+# Contact form opens the visitor's email app addressed to office@ (works on any host).
+# Swap for a hosted form service later to receive submissions directly.
+FORM_OPEN = '<form class="qf" name="service-request">'
 
 # ---------------------------------------------------------------- icons
 I = {

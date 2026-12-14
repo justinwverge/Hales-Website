@@ -1,12 +1,6 @@
 # Hale's Heating & Cooling — haleshvac.com (production)
 
-This branch is what Netlify publishes to haleshvac.com.
+Cloudflare publishes this branch to www.haleshvac.com. Website files are at the top level.
 
-- `site/` — the live website (built output)
-- `_source/` — generator: `cd _source && python3 build.py` writes `dist/`; copy it into `site/`
-- Contact form submissions arrive in Netlify → Forms (set email notifications to office@haleshvac.com)
-
-## Workflow
-- `staging` = test site (Netlify branch deploy, noindex). All edits land here first.
-- `production` = live haleshvac.com. Updated only by merging `staging` → `production` when approved.
-- Every version is kept in Git history; Netlify also keeps every deploy for one-click rollback.
+- `_source/` — generator (`python3 build.py` → `dist/`), not published (see `.assetsignore`)
+- `main` branch = GitHub Pages preview (hidden from Google). This branch = live site (visible to Google).
