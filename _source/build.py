@@ -27,7 +27,14 @@ TODAY = date.today().isoformat()
 E = html.escape
 # Contact form opens the visitor's email app addressed to office@ (works on any host).
 # Swap for a hosted form service later to receive submissions directly.
-FORM_OPEN = '<form class="qf" name="service-request">'
+WEB3FORMS_KEY = "0008ff83-6176-4b05-9dc7-fff0a8a606c2"
+FORM_OPEN = ('<form class="qf" name="service-request" method="POST" action="https://api.web3forms.com/submit" data-hosted>'
+             f'<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">'
+             '<input type="hidden" name="subject" value="New service request from haleshvac.com">'
+             '<input type="hidden" name="from_name" value="Hale\'s Website">'
+             '<input type="hidden" name="redirect" value="https://www.haleshvac.com/thank-you/">'
+             '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+             if not PREVIEW else '<form class="qf" name="service-request">')
 
 # ---------------------------------------------------------------- icons
 I = {
@@ -620,13 +627,13 @@ def build():
 <div class="callout" style="margin:0"><h2 style="font-size:32px">Request service</h2><p style="color:var(--muted)">Fastest option: <a href="{BOOK}" target="_blank" rel="noopener"><b>book online</b></a>. Or send us the details and our office will reach out.</p>
 {FORM_OPEN}
 <div class="row"><label>Name<input name="Name" autocomplete="name" required></label><label>Phone<input name="Phone" type="tel" autocomplete="tel" required></label></div>
-<label>Email<input name="Email" type="email" autocomplete="email"></label>
+<label>Email<input name="email" type="email" autocomplete="email"></label>
 <label>Service address<input name="Address" autocomplete="street-address"></label>
 <div class="row"><label>Service needed<select name="Service"><option>Repair</option><option>Maintenance</option><option>Installation / New System</option><option>Indoor Air Quality</option><option>Quote</option><option>Other</option></select></label>
 <label>Preferred time<select name="Preferred time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label></div>
 <label>How did you hear about us?<input name="Referral"></label>
 <label>Tell us what's going on<textarea name="Comments" rows="4"></textarea></label>
-<p hidden><label>Leave this empty <input name="bot-field"></label></p><button class="btn btn-red" type="submit">Send request</button><p class="msg" aria-live="polite"></p>
+<button class="btn btn-red" type="submit">Send request</button><p class="msg" aria-live="polite"></p>
 </form></div>
 </div></section>
 <section class="band paper"><div class="wrap"><h2>Service areas</h2>{areas_list()}</div></section>'''
