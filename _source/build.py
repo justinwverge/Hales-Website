@@ -4,7 +4,7 @@
 python3 build.py            -> dist/     (production: clean /folder/ URLs, deploy this)
 python3 build.py --preview  -> preview/  (relative .../index.html links for local/artifact preview)
 """
-import json, os, shutil, sys, html
+import json, os, re, shutil, sys, html
 from datetime import date
 
 GITHUB = "--github" in sys.argv
@@ -204,7 +204,7 @@ def head(title, desc, path, extra_ld=()):
 <link rel="apple-touch-icon" href="{asset('apple-touch-icon.png')}">
 <link rel="manifest" href="{asset('site.webmanifest')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{asset('assets/css/site.css')}">
 {ld}
 </head>
@@ -327,7 +327,13 @@ def sidebar(current=None):
 <div class="box"><h3>Why Hale's</h3><ul><li>Carrier Factory Authorized Dealer</li><li>NATE-certified technicians</li><li>BBB A+ rated</li><li>Upfront options before work starts</li><li>Locally owned in Watkinsville</li></ul></div>
 </aside>'''
 
+_AMP_HEAD = re.compile(r"(<h[1-3][^>]*>)(.*?)(</h[1-3]>)", re.S)
+def _fix_amps(html_):
+    # The italic headline font draws "&" as a curly glyph; use a plain one inside headings.
+    return _AMP_HEAD.sub(lambda m: m.group(1) + m.group(2).replace("&amp;", '<span class="amp">&amp;</span>') + m.group(3), html_)
+
 def write(path, content):
+    content = _fix_amps(content)
     out = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
     if path == "/404/":
         out = os.path.join(OUT, "404.html")
