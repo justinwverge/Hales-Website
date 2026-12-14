@@ -25,7 +25,15 @@ GREVIEWS = "https://maps.google.com/?cid=1993979847010535301"
 HOURS_TXT = "Mon–Sun 7:00 AM – 7:00 PM"
 TODAY = date.today().isoformat()
 E = html.escape
-FORM_OPEN = ('<form class="qf" name="service-request" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-hosted><input type="hidden" name="form-name" value="service-request">'
+# Contact form opens the visitor's email app addressed to office@ (works on any host).
+# Swap for a hosted form service later to receive submissions directly.
+WEB3FORMS_KEY = "0008ff83-6176-4b05-9dc7-fff0a8a606c2"
+FORM_OPEN = ('<form class="qf" name="service-request" method="POST" action="https://api.web3forms.com/submit" data-hosted>'
+             f'<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">'
+             '<input type="hidden" name="subject" value="New service request from haleshvac.com">'
+             '<input type="hidden" name="from_name" value="Hale\'s Website">'
+             '<input type="hidden" name="redirect" value="https://www.haleshvac.com/thank-you/">'
+             '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
              if not PREVIEW else '<form class="qf" name="service-request">')
 
 # ---------------------------------------------------------------- icons
@@ -391,7 +399,7 @@ def home_body():
 <li><h3>You choose the fix</h3><p>Clear options and pricing before we start. No pressure, no surprises.</p></li>
 <li><h3>Comfort restored</h3><p>We fix it with quality parts, clean up and make sure it's running right.</p></li>
 </ol></div></section>
-<section class="band promo"><div class="wrap"><div><h2>Don't wait for the first 95° day</h2><p>A spring and fall tune-up catches weak parts before they fail, keeps your energy bills down and protects your equipment. Ask about our maintenance plans — members get priority when the heat hits.</p></div>
+<section class="band promo"><div class="wrap"><div><h2>Don't wait for the first 95° day</h2><p>A spring and fall tune-up catches weak parts before they fail, keeps your energy bills down and protects your equipment. Ask about our maintenance plans.</p></div>
 <div class="btns">{book_btn("Book a Tune-Up","btn btn-white")}</div></div></section>
 {reviews_block()}
 <section class="band"><div class="wrap"><div class="sec-head"><div><h2>Proudly serving Oconee County &amp; beyond</h2></div><p class="lead">Based on Mars Hill Road in Watkinsville, we cover Oconee, Clarke, Barrow and Walton Counties.</p></div>{areas_list()}</div></section>
@@ -447,7 +455,7 @@ SVC_PAGES = {
 <h2>Why maintenance matters in Georgia</h2>
 <p>Our long, humid summers make your air conditioner or heat pump work harder than in most of the country. Dirt on the coils, weak capacitors and clogged drains are the most common reasons systems fail in July — and nearly all of them are caught during a routine tune-up.</p>
 <ul><li><b>Fewer breakdowns.</b> Small problems get fixed before they become big ones.</li><li><b>Lower energy bills.</b> A clean, properly running system uses less power.</li><li><b>Longer equipment life.</b> Regular care helps your system last years longer.</li><li><b>Better comfort and air quality.</b> Clean coils and drains mean better airflow and less moisture.</li></ul>
-<div class="callout"><h3>Maintenance plans</h3><p>We recommend two visits a year: cooling in the spring and heating in the fall. Our maintenance plans make it automatic — and plan members get priority scheduling during peak-season breakdowns. Call or book online and ask about plan options.</p></div>''',
+<div class="callout"><h3>Maintenance plans</h3><p>We recommend two visits a year: cooling in the spring and heating in the fall. Our maintenance plans make it automatic. Call or book online and ask about plan options.</p></div>''',
  faq=[("How often should my HVAC system be serviced?", "Twice a year is best: once in the spring before cooling season and once in the fall before heating season. Heat pumps run year-round in Georgia, so both visits matter."),
       ("Do you maintain brands other than Carrier?", "Yes. We service Carrier systems and most other major brands."),
       ("How long does a tune-up take?", "Most residential tune-ups take about an hour per system."),
@@ -619,13 +627,13 @@ def build():
 <div class="callout" style="margin:0"><h2 style="font-size:32px">Request service</h2><p style="color:var(--muted)">Fastest option: <a href="{BOOK}" target="_blank" rel="noopener"><b>book online</b></a>. Or send us the details and our office will reach out.</p>
 {FORM_OPEN}
 <div class="row"><label>Name<input name="Name" autocomplete="name" required></label><label>Phone<input name="Phone" type="tel" autocomplete="tel" required></label></div>
-<label>Email<input name="Email" type="email" autocomplete="email"></label>
+<label>Email<input name="email" type="email" autocomplete="email"></label>
 <label>Service address<input name="Address" autocomplete="street-address"></label>
 <div class="row"><label>Service needed<select name="Service"><option>Repair</option><option>Maintenance</option><option>Installation / New System</option><option>Indoor Air Quality</option><option>Quote</option><option>Other</option></select></label>
 <label>Preferred time<select name="Preferred time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label></div>
 <label>How did you hear about us?<input name="Referral"></label>
 <label>Tell us what's going on<textarea name="Comments" rows="4"></textarea></label>
-<p hidden><label>Leave this empty <input name="bot-field"></label></p><button class="btn btn-red" type="submit">Send request</button><p class="msg" aria-live="polite"></p>
+<button class="btn btn-red" type="submit">Send request</button><p class="msg" aria-live="polite"></p>
 </form></div>
 </div></section>
 <section class="band paper"><div class="wrap"><h2>Service areas</h2>{areas_list()}</div></section>'''
